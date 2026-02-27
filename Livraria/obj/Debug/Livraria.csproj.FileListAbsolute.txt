@@ -1,0 +1,10 @@
+C:\Users\Usuario\Desktop\CSHAP_SQL\PROJETO\Livraria\Livraria\bin\Debug\Livraria.exe.config
+C:\Users\Usuario\Desktop\CSHAP_SQL\PROJETO\Livraria\Livraria\bin\Debug\Livraria.exe
+C:\Users\Usuario\Desktop\CSHAP_SQL\PROJETO\Livraria\Livraria\bin\Debug\Livraria.pdb
+C:\Users\Usuario\Desktop\CSHAP_SQL\PROJETO\Livraria\Livraria\obj\Debug\Livraria.csproj.AssemblyReference.cache
+C:\Users\Usuario\Desktop\CSHAP_SQL\PROJETO\Livraria\Livraria\obj\Debug\Livraria.Login.resources
+C:\Users\Usuario\Desktop\CSHAP_SQL\PROJETO\Livraria\Livraria\obj\Debug\Livraria.Properties.Resources.resources
+C:\Users\Usuario\Desktop\CSHAP_SQL\PROJETO\Livraria\Livraria\obj\Debug\Livraria.csproj.GenerateResource.cache
+C:\Users\Usuario\Desktop\CSHAP_SQL\PROJETO\Livraria\Livraria\obj\Debug\Livraria.csproj.CoreCompileInputs.cache
+C:\Users\Usuario\Desktop\CSHAP_SQL\PROJETO\Livraria\Livraria\obj\Debug\Livraria.exe
+C:\Users\Usuario\Desktop\CSHAP_SQL\PROJETO\Livraria\Livraria\obj\Debug\Livraria.pdb
