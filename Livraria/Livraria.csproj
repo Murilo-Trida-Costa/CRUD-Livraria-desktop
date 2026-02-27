@@ -83,5 +83,11 @@
   <ItemGroup>
     <None Include="Resources\Logo_Libery.png" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Icom_Usuario.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Icom_Senha.png" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
