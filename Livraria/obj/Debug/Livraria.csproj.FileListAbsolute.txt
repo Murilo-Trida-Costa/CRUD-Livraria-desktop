@@ -8,3 +8,4 @@ C:\Users\Usuario\Desktop\CSHAP_SQL\PROJETO\Livraria\Livraria\obj\Debug\Livraria.
 C:\Users\Usuario\Desktop\CSHAP_SQL\PROJETO\Livraria\Livraria\obj\Debug\Livraria.csproj.CoreCompileInputs.cache
 C:\Users\Usuario\Desktop\CSHAP_SQL\PROJETO\Livraria\Livraria\obj\Debug\Livraria.exe
 C:\Users\Usuario\Desktop\CSHAP_SQL\PROJETO\Livraria\Livraria\obj\Debug\Livraria.pdb
+C:\Users\Usuario\Desktop\CSHAP_SQL\PROJETO\Livraria\Livraria\obj\Debug\Livraria.Menu.resources
