@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Data.SqlClient; //Biblioteca necessária para o uso do SQL | Exclusivo do SQL SERVER
 
 namespace Livraria
 {
@@ -16,6 +17,21 @@ namespace Livraria
         {
             InitializeComponent();
         }
+
+        //Estabelecendo conexão com banco de dados SQL Server
+
+        //String que contem o caminho do servidor
+        private static string caminhoDoServidor = @"Data Source = MURILOT; integrated security = SSPI; Catalog = BD_LIVRARIA";
+
+        //Criando um objeto que realiza a conexão com BD
+        SqlConnection cn = new SqlConnection(caminhoDoServidor);
+
+        //objeto que permite colocar comando SQL de CRUD(slect, insert, update, delete)
+        SqlCommand cmd = new SqlCommand();
+
+        //Obejeto que irá recever os resultados do select (Sómente o select)
+        SqlDataReader data;
+
 
         private void btnFechar_Click(object sender, EventArgs e)
         {
