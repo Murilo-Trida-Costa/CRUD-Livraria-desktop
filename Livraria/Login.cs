@@ -1,13 +1,6 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
 using System.Data.SqlClient; //Biblioteca necessária para o uso do SQL | Exclusivo do SQL SERVER
+using System.Windows.Forms;
 
 namespace Livraria
 {
@@ -21,7 +14,7 @@ namespace Livraria
         //Estabelecendo conexão com banco de dados SQL Server
 
         //String que contem o caminho do servidor
-        private static string caminhoDoServidor = @"Data Source = MURILOT; integrated security = SSPI; Catalog = BD_LIVRARIA";
+        private static string caminhoDoServidor = @"Data Source = MURILOT; integrated security = SSPI; initial Catalog = BD_LIVRARIA";
 
         //Criando um objeto que realiza a conexão com BD
         SqlConnection cn = new SqlConnection(caminhoDoServidor);
@@ -49,6 +42,64 @@ namespace Livraria
         {
             //Evento chamado quando o ponteiro do mause clica de em cima do elemento
             txtSenha.UseSystemPasswordChar = true; //Deixa o texto com Password
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            //Verifica se as textBox estao preenchidas
+            if (txtLogin.Text == "" || txtSenha.Text == "")
+            {
+                MessageBox.Show("Obrigatódior preenchar os campos Login e Senha!", "Atenção", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            else
+            {
+                //Tenta executar 
+                try
+                {
+                    //Abrindo a coneção com o banco de dados
+                    cn.Open();
+
+                    //Inserindo o comando SQL que será executado
+                    cmd.CommandText = "Select * from Atendente where ds_Login = @login and ds_Senha = @senha";
+
+                    //Adicioando os parametros ao cmd 
+                    cmd.Parameters.AddWithValue("@login", txtLogin.Text);
+                    cmd.Parameters.AddWithValue("@senha", txtSenha.Text);
+
+                    //Indicando em conexão e bando de dados o comando será executado
+                    cmd.Connection = cn;
+
+                    //Executa o comando armazenado no cmd
+                    data = cmd.ExecuteReader();
+
+                    //Verifica se existe algum registro no banco de dados com os parametros passados
+                    if (data.HasRows)
+                    {
+                        Menu menu = new Menu(); //Cria uma instancia da classe menu
+                        this.Hide(); //Esconde o form de login
+                        menu.ShowDialog(); //Faz a tela do menu aparecer
+                        this.Close(); //Feche o from de login
+
+                    }
+                    else
+                    {
+                        MessageBox.Show("Digite os campos de campos Login e Senha CORRETEMENTE!!!", "Atenção", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        txtLogin.Clear();
+                        txtSenha.Clear();
+                        txtLogin.Focus();
+                    }
+                }
+                catch (Exception erro) //Caso haja algum erro e não possa ser executado
+                {
+                    MessageBox.Show(erro.Message);
+                }
+                finally //Independente se funcionou ou não, ele irá executar no final TRY-CATCH
+                {
+                    //Fecha a conexão com o banco de dados
+                    cn.Close();
+                }
+            }
+
         }
     }
 }
