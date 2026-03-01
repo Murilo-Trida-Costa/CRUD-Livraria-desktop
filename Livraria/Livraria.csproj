@@ -98,5 +98,35 @@
   <ItemGroup>
     <None Include="Resources\Icom_Senha.png" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\icon_Funcionario.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\icon_Funcioanario2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Icon_Client.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\icon_telefone.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\icon_livro.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\icon_categoria.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\icon_editora.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\icon_autor.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\icon_pedido.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\icon_dinheiro.png" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

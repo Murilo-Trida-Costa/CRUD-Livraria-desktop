@@ -31,17 +31,19 @@
             this.pnMenu = new System.Windows.Forms.Panel();
             this.panel1 = new System.Windows.Forms.Panel();
             this.pnLogo = new System.Windows.Forms.Panel();
-            this.btnFuncionario = new System.Windows.Forms.Button();
-            this.btnCliente = new System.Windows.Forms.Button();
-            this.btnFone = new System.Windows.Forms.Button();
-            this.btnLivros = new System.Windows.Forms.Button();
-            this.btnCategoria = new System.Windows.Forms.Button();
-            this.btnEditora = new System.Windows.Forms.Button();
-            this.btnAutores = new System.Windows.Forms.Button();
-            this.btnPedido = new System.Windows.Forms.Button();
             this.btnCaixa = new System.Windows.Forms.Button();
+            this.btnPedido = new System.Windows.Forms.Button();
+            this.btnAutores = new System.Windows.Forms.Button();
+            this.btnEditora = new System.Windows.Forms.Button();
+            this.btnCategoria = new System.Windows.Forms.Button();
+            this.btnLivros = new System.Windows.Forms.Button();
+            this.btnFone = new System.Windows.Forms.Button();
+            this.btnCliente = new System.Windows.Forms.Button();
+            this.btnFuncionario = new System.Windows.Forms.Button();
+            this.label1 = new System.Windows.Forms.Label();
             this.pnMenu.SuspendLayout();
             this.panel1.SuspendLayout();
+            this.pnLogo.SuspendLayout();
             this.SuspendLayout();
             // 
             // pnMenu
@@ -76,123 +78,12 @@
             // pnLogo
             // 
             this.pnLogo.BackColor = System.Drawing.Color.Black;
+            this.pnLogo.Controls.Add(this.label1);
             this.pnLogo.Dock = System.Windows.Forms.DockStyle.Top;
             this.pnLogo.Location = new System.Drawing.Point(0, 0);
             this.pnLogo.Name = "pnLogo";
             this.pnLogo.Size = new System.Drawing.Size(220, 100);
             this.pnLogo.TabIndex = 0;
-            // 
-            // btnFuncionario
-            // 
-            this.btnFuncionario.Dock = System.Windows.Forms.DockStyle.Top;
-            this.btnFuncionario.FlatAppearance.BorderSize = 0;
-            this.btnFuncionario.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnFuncionario.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnFuncionario.ForeColor = System.Drawing.Color.White;
-            this.btnFuncionario.Location = new System.Drawing.Point(0, 100);
-            this.btnFuncionario.Name = "btnFuncionario";
-            this.btnFuncionario.Size = new System.Drawing.Size(220, 40);
-            this.btnFuncionario.TabIndex = 1;
-            this.btnFuncionario.Text = "Funcionário";
-            this.btnFuncionario.UseVisualStyleBackColor = true;
-            // 
-            // btnCliente
-            // 
-            this.btnCliente.Dock = System.Windows.Forms.DockStyle.Top;
-            this.btnCliente.FlatAppearance.BorderSize = 0;
-            this.btnCliente.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnCliente.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnCliente.ForeColor = System.Drawing.Color.White;
-            this.btnCliente.Location = new System.Drawing.Point(0, 140);
-            this.btnCliente.Name = "btnCliente";
-            this.btnCliente.Size = new System.Drawing.Size(220, 40);
-            this.btnCliente.TabIndex = 2;
-            this.btnCliente.Text = "Cliente";
-            this.btnCliente.UseVisualStyleBackColor = true;
-            // 
-            // btnFone
-            // 
-            this.btnFone.Dock = System.Windows.Forms.DockStyle.Top;
-            this.btnFone.FlatAppearance.BorderSize = 0;
-            this.btnFone.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnFone.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnFone.ForeColor = System.Drawing.Color.White;
-            this.btnFone.Location = new System.Drawing.Point(0, 180);
-            this.btnFone.Name = "btnFone";
-            this.btnFone.Size = new System.Drawing.Size(220, 40);
-            this.btnFone.TabIndex = 3;
-            this.btnFone.Text = "Telefones";
-            this.btnFone.UseVisualStyleBackColor = true;
-            // 
-            // btnLivros
-            // 
-            this.btnLivros.Dock = System.Windows.Forms.DockStyle.Top;
-            this.btnLivros.FlatAppearance.BorderSize = 0;
-            this.btnLivros.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnLivros.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnLivros.ForeColor = System.Drawing.Color.White;
-            this.btnLivros.Location = new System.Drawing.Point(0, 220);
-            this.btnLivros.Name = "btnLivros";
-            this.btnLivros.Size = new System.Drawing.Size(220, 40);
-            this.btnLivros.TabIndex = 4;
-            this.btnLivros.Text = "Livros";
-            this.btnLivros.UseVisualStyleBackColor = true;
-            // 
-            // btnCategoria
-            // 
-            this.btnCategoria.Dock = System.Windows.Forms.DockStyle.Top;
-            this.btnCategoria.FlatAppearance.BorderSize = 0;
-            this.btnCategoria.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnCategoria.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnCategoria.ForeColor = System.Drawing.Color.White;
-            this.btnCategoria.Location = new System.Drawing.Point(0, 260);
-            this.btnCategoria.Name = "btnCategoria";
-            this.btnCategoria.Size = new System.Drawing.Size(220, 40);
-            this.btnCategoria.TabIndex = 5;
-            this.btnCategoria.Text = "Categoria";
-            this.btnCategoria.UseVisualStyleBackColor = true;
-            // 
-            // btnEditora
-            // 
-            this.btnEditora.Dock = System.Windows.Forms.DockStyle.Top;
-            this.btnEditora.FlatAppearance.BorderSize = 0;
-            this.btnEditora.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnEditora.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnEditora.ForeColor = System.Drawing.Color.White;
-            this.btnEditora.Location = new System.Drawing.Point(0, 300);
-            this.btnEditora.Name = "btnEditora";
-            this.btnEditora.Size = new System.Drawing.Size(220, 40);
-            this.btnEditora.TabIndex = 6;
-            this.btnEditora.Text = "Editora";
-            this.btnEditora.UseVisualStyleBackColor = true;
-            // 
-            // btnAutores
-            // 
-            this.btnAutores.Dock = System.Windows.Forms.DockStyle.Top;
-            this.btnAutores.FlatAppearance.BorderSize = 0;
-            this.btnAutores.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnAutores.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnAutores.ForeColor = System.Drawing.Color.White;
-            this.btnAutores.Location = new System.Drawing.Point(0, 340);
-            this.btnAutores.Name = "btnAutores";
-            this.btnAutores.Size = new System.Drawing.Size(220, 40);
-            this.btnAutores.TabIndex = 7;
-            this.btnAutores.Text = "Autores";
-            this.btnAutores.UseVisualStyleBackColor = true;
-            // 
-            // btnPedido
-            // 
-            this.btnPedido.Dock = System.Windows.Forms.DockStyle.Top;
-            this.btnPedido.FlatAppearance.BorderSize = 0;
-            this.btnPedido.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnPedido.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnPedido.ForeColor = System.Drawing.Color.White;
-            this.btnPedido.Location = new System.Drawing.Point(0, 380);
-            this.btnPedido.Name = "btnPedido";
-            this.btnPedido.Size = new System.Drawing.Size(220, 40);
-            this.btnPedido.TabIndex = 8;
-            this.btnPedido.Text = "Pedido";
-            this.btnPedido.UseVisualStyleBackColor = true;
             // 
             // btnCaixa
             // 
@@ -201,12 +92,172 @@
             this.btnCaixa.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnCaixa.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnCaixa.ForeColor = System.Drawing.Color.White;
+            this.btnCaixa.Image = global::Livraria.Properties.Resources.icon_dinheiro;
+            this.btnCaixa.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnCaixa.Location = new System.Drawing.Point(0, 420);
             this.btnCaixa.Name = "btnCaixa";
+            this.btnCaixa.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
             this.btnCaixa.Size = new System.Drawing.Size(220, 40);
             this.btnCaixa.TabIndex = 9;
-            this.btnCaixa.Text = "Caixa";
+            this.btnCaixa.Text = " Caixa";
+            this.btnCaixa.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
             this.btnCaixa.UseVisualStyleBackColor = true;
+            // 
+            // btnPedido
+            // 
+            this.btnPedido.Dock = System.Windows.Forms.DockStyle.Top;
+            this.btnPedido.FlatAppearance.BorderSize = 0;
+            this.btnPedido.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnPedido.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnPedido.ForeColor = System.Drawing.Color.White;
+            this.btnPedido.Image = global::Livraria.Properties.Resources.icon_pedido;
+            this.btnPedido.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnPedido.Location = new System.Drawing.Point(0, 380);
+            this.btnPedido.Name = "btnPedido";
+            this.btnPedido.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.btnPedido.Size = new System.Drawing.Size(220, 40);
+            this.btnPedido.TabIndex = 8;
+            this.btnPedido.Text = " Pedido";
+            this.btnPedido.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.btnPedido.UseVisualStyleBackColor = true;
+            // 
+            // btnAutores
+            // 
+            this.btnAutores.Dock = System.Windows.Forms.DockStyle.Top;
+            this.btnAutores.FlatAppearance.BorderSize = 0;
+            this.btnAutores.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnAutores.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnAutores.ForeColor = System.Drawing.Color.White;
+            this.btnAutores.Image = global::Livraria.Properties.Resources.icon_autor;
+            this.btnAutores.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnAutores.Location = new System.Drawing.Point(0, 340);
+            this.btnAutores.Name = "btnAutores";
+            this.btnAutores.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.btnAutores.Size = new System.Drawing.Size(220, 40);
+            this.btnAutores.TabIndex = 7;
+            this.btnAutores.Text = " Autores";
+            this.btnAutores.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.btnAutores.UseVisualStyleBackColor = true;
+            // 
+            // btnEditora
+            // 
+            this.btnEditora.Dock = System.Windows.Forms.DockStyle.Top;
+            this.btnEditora.FlatAppearance.BorderSize = 0;
+            this.btnEditora.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnEditora.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnEditora.ForeColor = System.Drawing.Color.White;
+            this.btnEditora.Image = global::Livraria.Properties.Resources.icon_editora;
+            this.btnEditora.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnEditora.Location = new System.Drawing.Point(0, 300);
+            this.btnEditora.Name = "btnEditora";
+            this.btnEditora.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.btnEditora.Size = new System.Drawing.Size(220, 40);
+            this.btnEditora.TabIndex = 6;
+            this.btnEditora.Text = " Editora";
+            this.btnEditora.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.btnEditora.UseVisualStyleBackColor = true;
+            // 
+            // btnCategoria
+            // 
+            this.btnCategoria.Dock = System.Windows.Forms.DockStyle.Top;
+            this.btnCategoria.FlatAppearance.BorderSize = 0;
+            this.btnCategoria.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnCategoria.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnCategoria.ForeColor = System.Drawing.Color.White;
+            this.btnCategoria.Image = global::Livraria.Properties.Resources.icon_categoria;
+            this.btnCategoria.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnCategoria.Location = new System.Drawing.Point(0, 260);
+            this.btnCategoria.Name = "btnCategoria";
+            this.btnCategoria.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.btnCategoria.Size = new System.Drawing.Size(220, 40);
+            this.btnCategoria.TabIndex = 5;
+            this.btnCategoria.Text = " Categoria";
+            this.btnCategoria.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.btnCategoria.UseVisualStyleBackColor = true;
+            // 
+            // btnLivros
+            // 
+            this.btnLivros.Dock = System.Windows.Forms.DockStyle.Top;
+            this.btnLivros.FlatAppearance.BorderSize = 0;
+            this.btnLivros.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnLivros.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnLivros.ForeColor = System.Drawing.Color.White;
+            this.btnLivros.Image = global::Livraria.Properties.Resources.icon_livro;
+            this.btnLivros.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnLivros.Location = new System.Drawing.Point(0, 220);
+            this.btnLivros.Name = "btnLivros";
+            this.btnLivros.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.btnLivros.Size = new System.Drawing.Size(220, 40);
+            this.btnLivros.TabIndex = 4;
+            this.btnLivros.Text = " Livros";
+            this.btnLivros.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.btnLivros.UseVisualStyleBackColor = true;
+            // 
+            // btnFone
+            // 
+            this.btnFone.Dock = System.Windows.Forms.DockStyle.Top;
+            this.btnFone.FlatAppearance.BorderSize = 0;
+            this.btnFone.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnFone.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnFone.ForeColor = System.Drawing.Color.White;
+            this.btnFone.Image = global::Livraria.Properties.Resources.icon_telefone;
+            this.btnFone.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnFone.Location = new System.Drawing.Point(0, 180);
+            this.btnFone.Name = "btnFone";
+            this.btnFone.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.btnFone.Size = new System.Drawing.Size(220, 40);
+            this.btnFone.TabIndex = 3;
+            this.btnFone.Text = " Telefones";
+            this.btnFone.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.btnFone.UseVisualStyleBackColor = true;
+            // 
+            // btnCliente
+            // 
+            this.btnCliente.Dock = System.Windows.Forms.DockStyle.Top;
+            this.btnCliente.FlatAppearance.BorderSize = 0;
+            this.btnCliente.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnCliente.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnCliente.ForeColor = System.Drawing.Color.White;
+            this.btnCliente.Image = global::Livraria.Properties.Resources.Icon_Client;
+            this.btnCliente.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnCliente.Location = new System.Drawing.Point(0, 140);
+            this.btnCliente.Name = "btnCliente";
+            this.btnCliente.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.btnCliente.Size = new System.Drawing.Size(220, 40);
+            this.btnCliente.TabIndex = 2;
+            this.btnCliente.Text = " Cliente";
+            this.btnCliente.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.btnCliente.UseVisualStyleBackColor = true;
+            // 
+            // btnFuncionario
+            // 
+            this.btnFuncionario.Dock = System.Windows.Forms.DockStyle.Top;
+            this.btnFuncionario.FlatAppearance.BorderSize = 0;
+            this.btnFuncionario.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnFuncionario.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnFuncionario.ForeColor = System.Drawing.Color.White;
+            this.btnFuncionario.Image = global::Livraria.Properties.Resources.icon_Funcioanario2;
+            this.btnFuncionario.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnFuncionario.Location = new System.Drawing.Point(0, 100);
+            this.btnFuncionario.Name = "btnFuncionario";
+            this.btnFuncionario.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.btnFuncionario.Size = new System.Drawing.Size(220, 40);
+            this.btnFuncionario.TabIndex = 1;
+            this.btnFuncionario.Text = " Funcionário";
+            this.btnFuncionario.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnFuncionario.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.btnFuncionario.UseVisualStyleBackColor = true;
+            // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Font = new System.Drawing.Font("Impact", 26.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label1.ForeColor = System.Drawing.Color.White;
+            this.label1.Location = new System.Drawing.Point(12, 30);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(197, 43);
+            this.label1.TabIndex = 0;
+            this.label1.Text = "MTCLivraria";
             // 
             // Menu
             // 
@@ -219,6 +270,8 @@
             this.Text = "Menu";
             this.pnMenu.ResumeLayout(false);
             this.panel1.ResumeLayout(false);
+            this.pnLogo.ResumeLayout(false);
+            this.pnLogo.PerformLayout();
             this.ResumeLayout(false);
 
         }
@@ -237,5 +290,6 @@
         private System.Windows.Forms.Button btnPedido;
         private System.Windows.Forms.Button btnAutores;
         private System.Windows.Forms.Button btnEditora;
+        private System.Windows.Forms.Label label1;
     }
 }
