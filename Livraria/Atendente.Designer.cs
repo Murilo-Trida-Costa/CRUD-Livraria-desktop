@@ -69,17 +69,19 @@
             this.label2.Size = new System.Drawing.Size(93, 25);
             this.label2.TabIndex = 1;
             this.label2.Text = "Código:";
+            this.label2.Visible = false;
             // 
             // lbCodigo
             // 
             this.lbCodigo.AutoSize = true;
             this.lbCodigo.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbCodigo.ForeColor = System.Drawing.Color.Red;
-            this.lbCodigo.Location = new System.Drawing.Point(125, 79);
+            this.lbCodigo.Location = new System.Drawing.Point(122, 79);
             this.lbCodigo.Name = "lbCodigo";
             this.lbCodigo.Size = new System.Drawing.Size(38, 25);
             this.lbCodigo.TabIndex = 2;
             this.lbCodigo.Text = "01";
+            this.lbCodigo.Visible = false;
             // 
             // label4
             // 
@@ -174,6 +176,7 @@
             this.btnNovo.TabIndex = 12;
             this.btnNovo.Text = "Novo";
             this.btnNovo.UseVisualStyleBackColor = true;
+            this.btnNovo.Click += new System.EventHandler(this.btnNovo_Click);
             // 
             // btnSalvar
             // 
@@ -182,7 +185,7 @@
             this.btnSalvar.Name = "btnSalvar";
             this.btnSalvar.Size = new System.Drawing.Size(164, 75);
             this.btnSalvar.TabIndex = 13;
-            this.btnSalvar.Text = "Salver";
+            this.btnSalvar.Text = "Gravar";
             this.btnSalvar.UseVisualStyleBackColor = true;
             // 
             // btnAlterar
@@ -214,6 +217,7 @@
             this.btnCancelar.TabIndex = 16;
             this.btnCancelar.Text = "Cancelar";
             this.btnCancelar.UseVisualStyleBackColor = true;
+            this.btnCancelar.Click += new System.EventHandler(this.btnCancelar_Click);
             // 
             // Atendente
             // 

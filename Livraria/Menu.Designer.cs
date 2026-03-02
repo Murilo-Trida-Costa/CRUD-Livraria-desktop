@@ -30,8 +30,6 @@
         {
             this.pnMenu = new System.Windows.Forms.Panel();
             this.panel1 = new System.Windows.Forms.Panel();
-            this.pnLogo = new System.Windows.Forms.Panel();
-            this.label1 = new System.Windows.Forms.Label();
             this.btnCaixa = new System.Windows.Forms.Button();
             this.btnPedido = new System.Windows.Forms.Button();
             this.btnAutores = new System.Windows.Forms.Button();
@@ -41,7 +39,10 @@
             this.btnFone = new System.Windows.Forms.Button();
             this.btnCliente = new System.Windows.Forms.Button();
             this.btnFuncionario = new System.Windows.Forms.Button();
+            this.pnLogo = new System.Windows.Forms.Panel();
+            this.label1 = new System.Windows.Forms.Label();
             this.princiapal1 = new Livraria.Princiapal();
+            this.atendente1 = new Livraria.Atendente();
             this.pnMenu.SuspendLayout();
             this.panel1.SuspendLayout();
             this.pnLogo.SuspendLayout();
@@ -75,27 +76,6 @@
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(220, 556);
             this.panel1.TabIndex = 1;
-            // 
-            // pnLogo
-            // 
-            this.pnLogo.BackColor = System.Drawing.Color.Black;
-            this.pnLogo.Controls.Add(this.label1);
-            this.pnLogo.Dock = System.Windows.Forms.DockStyle.Top;
-            this.pnLogo.Location = new System.Drawing.Point(0, 0);
-            this.pnLogo.Name = "pnLogo";
-            this.pnLogo.Size = new System.Drawing.Size(220, 100);
-            this.pnLogo.TabIndex = 0;
-            // 
-            // label1
-            // 
-            this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Impact", 26.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.ForeColor = System.Drawing.Color.White;
-            this.label1.Location = new System.Drawing.Point(12, 30);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(197, 43);
-            this.label1.TabIndex = 0;
-            this.label1.Text = "MTCLivraria";
             // 
             // btnCaixa
             // 
@@ -260,6 +240,27 @@
             this.btnFuncionario.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
             this.btnFuncionario.UseVisualStyleBackColor = true;
             // 
+            // pnLogo
+            // 
+            this.pnLogo.BackColor = System.Drawing.Color.Black;
+            this.pnLogo.Controls.Add(this.label1);
+            this.pnLogo.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnLogo.Location = new System.Drawing.Point(0, 0);
+            this.pnLogo.Name = "pnLogo";
+            this.pnLogo.Size = new System.Drawing.Size(220, 100);
+            this.pnLogo.TabIndex = 0;
+            // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Font = new System.Drawing.Font("Impact", 26.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label1.ForeColor = System.Drawing.Color.White;
+            this.label1.Location = new System.Drawing.Point(12, 30);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(197, 43);
+            this.label1.TabIndex = 0;
+            this.label1.Text = "MTCLivraria";
+            // 
             // princiapal1
             // 
             this.princiapal1.Location = new System.Drawing.Point(220, 0);
@@ -267,11 +268,19 @@
             this.princiapal1.Size = new System.Drawing.Size(848, 595);
             this.princiapal1.TabIndex = 1;
             // 
+            // atendente1
+            // 
+            this.atendente1.Location = new System.Drawing.Point(220, 0);
+            this.atendente1.Name = "atendente1";
+            this.atendente1.Size = new System.Drawing.Size(848, 595);
+            this.atendente1.TabIndex = 2;
+            // 
             // Menu
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1052, 556);
+            this.Controls.Add(this.atendente1);
             this.Controls.Add(this.princiapal1);
             this.Controls.Add(this.pnMenu);
             this.Name = "Menu";
@@ -301,5 +310,6 @@
         private System.Windows.Forms.Button btnEditora;
         private System.Windows.Forms.Label label1;
         private Princiapal princiapal1;
+        private Atendente atendente1;
     }
 }

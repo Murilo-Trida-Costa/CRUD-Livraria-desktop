@@ -10,3 +10,4 @@ C:\Users\Usuario\Desktop\CSHAP_SQL\PROJETO\Livraria\Livraria\obj\Debug\Livraria.
 C:\Users\Usuario\Desktop\CSHAP_SQL\PROJETO\Livraria\Livraria\obj\Debug\Livraria.pdb
 C:\Users\Usuario\Desktop\CSHAP_SQL\PROJETO\Livraria\Livraria\obj\Debug\Livraria.Menu.resources
 C:\Users\Usuario\Desktop\CSHAP_SQL\PROJETO\Livraria\Livraria\obj\Debug\Livraria.Princiapal.resources
+C:\Users\Usuario\Desktop\CSHAP_SQL\PROJETO\Livraria\Livraria\obj\Debug\Livraria.Atendente.resources
