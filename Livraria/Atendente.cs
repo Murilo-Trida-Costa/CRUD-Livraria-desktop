@@ -67,5 +67,34 @@ namespace Livraria
             desabilitaCampos();
             Limpar();
         }
+
+        private void btnSalvar_Click(object sender, EventArgs e)
+        {
+            //Verifica se os campos foram preenchidos
+            if(txtNome.Text == "")
+            {
+                MessageBox.Show("Obrigatorio informar o campo nome", "Atenção", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                txtNome.Focus();
+
+            }else if(txtLogin.Text == ""){
+
+                MessageBox.Show("Obrigatorio informar o campo Login", "Atenção", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                txtLogin.Focus();
+
+            }else if(txtSenha.Text == "")
+            {
+                MessageBox.Show("Obrigatorio informar o campo Senha", "Atenção", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                txtSenha.Focus();
+
+            }else if (txtSenha.TextLength < 8)
+            {
+                MessageBox.Show("O campo senha deve conter no minimo 8 Caractes", "Atenção", MessageBoxButtons.OK, MessageBoxIcon.Error);
+
+            }
+            else
+            {
+
+            }
+        }
     }
 }
