@@ -59,6 +59,9 @@ namespace Livraria
                     //Abrindo a coneção com o banco de dados
                     cn.Open();
 
+                    //Limpa os parametros que foram adicionado na consulta, caso já tenha sido executado
+                    cmd.Parameters.Clear();
+
                     //Inserindo o comando SQL que será executado
                     cmd.CommandText = "Select * from Atendente where ds_Login = @login and ds_Senha = @senha";
 

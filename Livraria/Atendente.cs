@@ -23,7 +23,7 @@ namespace Livraria
         SqlConnection cn = new SqlConnection(caminhoDoServidor);
 
         //objeto que permite colocar comando SQL de CRUD(slect, insert, update, delete)
-        //SqlCommand cmd = new SqlCommand(); //Pode ser declarado aqui ou mais abaixo
+        SqlCommand cmd = new SqlCommand(); //Pode ser declarado aqui ou mais abaixo
 
         //Obejeto que irá recever os resultados do select (Sómente o select)
         SqlDataReader data;
@@ -121,8 +121,11 @@ namespace Livraria
                     //Abrindo conexão com BD
                     cn.Open();
 
-                    //objeto que permite colocar comando SQL de CRUD(slect, insert, update, delete)
-                    SqlCommand cmd = new SqlCommand(ComandoSQL, cn);
+                    //Carraga o comando SQL para o cmd
+                    cmd.CommandText = ComandoSQL;
+
+                    //Carregando o comando no conexão
+                    cmd.Connection = cn;
 
                     //Adicionando parametros para a String contendo o comando SQL
                     cmd.Parameters.AddWithValue("@login", login);
@@ -147,6 +150,61 @@ namespace Livraria
                     cn.Close();
                 }
 
+            }
+        }
+
+        //Evento chamado toda vez que uma altereção na TextBox é detectada
+        private void txtPesquisaFunc_TextChanged(object sender, EventArgs e)
+        {
+            //Verifica se o campo está preenchido
+            if(txtPesquisaFunc.Text != "")
+            {
+                try
+                {
+                    //Abrindo a coneção com o BD
+                    cn.Open();
+
+                    //Inserindo o comando SQL de busca (Nesse caso diretamente no CommandText)
+                    cmd.CommandText = "select cd_Atendente as [Código de identifição], ds_Login as [Login], ds_Senha as [Senha], nm_Atendente as [Nome do Adendente] from Atendente where nm_Atendente like @busca";
+
+                    //Carregando o comando no conexão
+                    cmd.Connection = cn;
+
+                    //Limpa os parametros que foram adicionado na consulta, caso já tenha sido executado
+                    cmd.Parameters.Clear();
+
+                    //Adicionando os paremetros
+                    cmd.Parameters.AddWithValue("@busca", "%" + txtPesquisaFunc.Text + "%");
+
+                    //Recebe os dados de uma tabela após a execução de um select
+                    SqlDataAdapter dataAdapter = new SqlDataAdapter();
+
+                    //Representa uma ou mais tabelas de dados, as quais permacem alocadas na memória
+                    DataTable datatable = new DataTable();
+
+                    //Recebendo os dados da instrução select
+                    dataAdapter.SelectCommand = cmd;
+
+                    //Preenchendo o datatable com as informações obtidas no dataAdpter
+                    dataAdapter.Fill(datatable);
+
+                    //Daregando o dgv com o datatable
+                    dgvFucn.DataSource = datatable;
+
+                }
+                catch (Exception ex)
+                {
+
+                    MessageBox.Show(ex.ToString());
+
+                }finally {
+                    cn.Close(); 
+                }
+            }
+            else
+            {
+                //Caso esteja vazio o txtBox ele irá apagar todos os dados
+                dgvFucn.DataSource = null;
             }
         }
     }

@@ -167,6 +167,7 @@
             this.txtPesquisaFunc.Name = "txtPesquisaFunc";
             this.txtPesquisaFunc.Size = new System.Drawing.Size(336, 29);
             this.txtPesquisaFunc.TabIndex = 11;
+            this.txtPesquisaFunc.TextChanged += new System.EventHandler(this.txtPesquisaFunc_TextChanged);
             // 
             // btnNovo
             // 
