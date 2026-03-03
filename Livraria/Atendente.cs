@@ -246,5 +246,80 @@ namespace Livraria
             dgvFucn.DataSource = null;
             txtPesquisaFunc.Text = "";
         }
+
+        private void btnAlterar_Click(object sender, EventArgs e)
+        {
+            //Verifica se os campos foram preenchidos
+            if (txtNome.Text == "")
+            {
+                MessageBox.Show("Obrigatorio informar o campo nome", "Atenção", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                txtNome.Focus();
+
+            }
+            else if (txtLogin.Text == "")
+            {
+
+                MessageBox.Show("Obrigatorio informar o campo Login", "Atenção", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                txtLogin.Focus();
+
+            }
+            else if (txtSenha.Text == "")
+            {
+                MessageBox.Show("Obrigatorio informar o campo Senha", "Atenção", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                txtSenha.Focus();
+
+            }
+            else if (txtSenha.TextLength < 8)
+            {
+                MessageBox.Show("O campo senha deve conter no minimo 8 Caractes", "Atenção", MessageBoxButtons.OK, MessageBoxIcon.Error);
+
+            }
+            else
+            {
+                //Pegando varávies do form
+                string nome = txtNome.Text;
+                string login = txtLogin.Text;
+                string senha = txtSenha.Text;
+                int id = int.Parse(lbCodigo.Text);
+
+                //String contendo o comando SQL para inserir os dados
+                string ComandoSQL = "update Atendente set ds_Login = @login, ds_Senha = @senha, nm_Atendente = @nome where cd_Atendente = @id";
+
+                try
+                {
+                    //Abrindo conexão com BD
+                    cn.Open();
+
+                    //Carraga o comando SQL para o cmd
+                    cmd.CommandText = ComandoSQL;
+
+                    //Carregando o comando no conexão
+                    cmd.Connection = cn;
+
+                    //Adicionando parametros para a String contendo o comando SQL
+                    cmd.Parameters.AddWithValue("@login", login);
+                    cmd.Parameters.AddWithValue("@senha", senha);
+                    cmd.Parameters.AddWithValue("@nome", nome);
+                    cmd.Parameters.AddWithValue("@id", id);
+
+                    //Executa o comando SQL para (insert), que realiza significa executar sem consulta
+                    cmd.ExecuteNonQuery();
+
+                    //Limpa os campos
+                    Limpar();
+
+                    MessageBox.Show("Atendente alterado com suceso!", "Sucesso!!!", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(ex.Message);
+                }
+                finally
+                {
+                    //Fechando a minha conexão
+                    cn.Close();
+                }
+            }
+        }
     }
 }
