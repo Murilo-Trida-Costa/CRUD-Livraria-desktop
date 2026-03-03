@@ -3,16 +3,16 @@
   "WorkspaceRootPath": "C:\\Users\\Usuario\\Desktop\\CSHAP_SQL\\PROJETO\\Livraria\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{CB8D6136-1BCC-498F-A356-4A23F74D85BF}|Livraria\\Livraria.csproj|C:\\Users\\Usuario\\Desktop\\CSHAP_SQL\\PROJETO\\Livraria\\livraria\\atendente.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CB8D6136-1BCC-498F-A356-4A23F74D85BF}|Livraria\\Livraria.csproj|solutionrelative:livraria\\atendente.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{CB8D6136-1BCC-498F-A356-4A23F74D85BF}|Livraria\\Livraria.csproj|c:\\users\\usuario\\desktop\\cshap_sql\\projeto\\livraria\\livraria\\atendente.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
       "RelativeMoniker": "D:0:0:{CB8D6136-1BCC-498F-A356-4A23F74D85BF}|Livraria\\Livraria.csproj|solutionrelative:livraria\\atendente.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     },
     {
       "AbsoluteMoniker": "D:0:0:{CB8D6136-1BCC-498F-A356-4A23F74D85BF}|Livraria\\Livraria.csproj|C:\\Users\\Usuario\\Desktop\\CSHAP_SQL\\PROJETO\\Livraria\\livraria\\menu.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
       "RelativeMoniker": "D:0:0:{CB8D6136-1BCC-498F-A356-4A23F74D85BF}|Livraria\\Livraria.csproj|solutionrelative:livraria\\menu.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{CB8D6136-1BCC-498F-A356-4A23F74D85BF}|Livraria\\Livraria.csproj|c:\\users\\usuario\\desktop\\cshap_sql\\projeto\\livraria\\livraria\\atendente.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{CB8D6136-1BCC-498F-A356-4A23F74D85BF}|Livraria\\Livraria.csproj|solutionrelative:livraria\\atendente.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -22,7 +22,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": 2,
           "Children": [
             {
               "$type": "Bookmark",
@@ -30,40 +30,39 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 1,
               "Title": "Atendente.cs [Design]",
               "DocumentMoniker": "C:\\Users\\Usuario\\Desktop\\CSHAP_SQL\\PROJETO\\Livraria\\Livraria\\Atendente.cs",
               "RelativeDocumentMoniker": "Livraria\\Atendente.cs",
-              "ToolTip": "C:\\Users\\Usuario\\Desktop\\CSHAP_SQL\\PROJETO\\Livraria\\Livraria\\Atendente.cs [Design]*",
-              "RelativeToolTip": "Livraria\\Atendente.cs [Design]*",
+              "ToolTip": "C:\\Users\\Usuario\\Desktop\\CSHAP_SQL\\PROJETO\\Livraria\\Livraria\\Atendente.cs [Design]",
+              "RelativeToolTip": "Livraria\\Atendente.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-03-02T21:42:01.838Z",
               "EditorCaption": " [Design]"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 0,
               "Title": "Atendente.cs",
               "DocumentMoniker": "C:\\Users\\Usuario\\Desktop\\CSHAP_SQL\\PROJETO\\Livraria\\Livraria\\Atendente.cs",
               "RelativeDocumentMoniker": "Livraria\\Atendente.cs",
-              "ToolTip": "C:\\Users\\Usuario\\Desktop\\CSHAP_SQL\\PROJETO\\Livraria\\Livraria\\Atendente.cs*",
-              "RelativeToolTip": "Livraria\\Atendente.cs*",
-              "ViewState": "AgIAAEYAAAAAAAAAAAA2wF8AAAAAAAAAAAAAAA==",
+              "ToolTip": "C:\\Users\\Usuario\\Desktop\\CSHAP_SQL\\PROJETO\\Livraria\\Livraria\\Atendente.cs",
+              "RelativeToolTip": "Livraria\\Atendente.cs",
+              "ViewState": "AgIAAHgAAAAAAAAAAAAAAIkAAACGAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-03-02T21:16:19.815Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 2,
               "Title": "Menu.cs [Design]",
               "DocumentMoniker": "C:\\Users\\Usuario\\Desktop\\CSHAP_SQL\\PROJETO\\Livraria\\Livraria\\Menu.cs",
               "RelativeDocumentMoniker": "Livraria\\Menu.cs",
               "ToolTip": "C:\\Users\\Usuario\\Desktop\\CSHAP_SQL\\PROJETO\\Livraria\\Livraria\\Menu.cs [Design]",
               "RelativeToolTip": "Livraria\\Menu.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-02-28T16:47:53.936Z",
-              "EditorCaption": " [Design]"
+              "WhenOpened": "2026-02-28T16:47:53.936Z"
             }
           ]
         }

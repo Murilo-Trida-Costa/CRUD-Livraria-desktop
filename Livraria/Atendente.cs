@@ -8,11 +8,26 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Xml.Serialization;
+using System.Data.SqlClient; //Biblioteca necessario para se conectar com o banco de dados
 
 namespace Livraria
 {
     public partial class Atendente : UserControl
     {
+        //Estabelecendo conexão com banco de dados SQL Server
+
+        //String que contem o caminho do servidor
+        private static string caminhoDoServidor = @"Data Source = MURILOT; integrated security = SSPI; initial Catalog = BD_LIVRARIA";
+
+        //Criando um objeto que realiza a conexão com BD
+        SqlConnection cn = new SqlConnection(caminhoDoServidor);
+
+        //objeto que permite colocar comando SQL de CRUD(slect, insert, update, delete)
+        //SqlCommand cmd = new SqlCommand(); //Pode ser declarado aqui ou mais abaixo
+
+        //Obejeto que irá recever os resultados do select (Sómente o select)
+        SqlDataReader data;
+
         public Atendente()
         {
             InitializeComponent();
@@ -93,6 +108,44 @@ namespace Livraria
             }
             else
             {
+                //Pegando varávies do form
+                string nome = txtNome.Text;
+                string login = txtLogin.Text;
+                string senha = txtSenha.Text;
+
+                //String contendo o comando SQL para inserir os dados
+                string ComandoSQL = "insert into Atendente (ds_Login, ds_Senha, nm_Atendente) values (@login, @senha, @nome)";
+
+                try
+                {
+                    //Abrindo conexão com BD
+                    cn.Open();
+
+                    //objeto que permite colocar comando SQL de CRUD(slect, insert, update, delete)
+                    SqlCommand cmd = new SqlCommand(ComandoSQL, cn);
+
+                    //Adicionando parametros para a String contendo o comando SQL
+                    cmd.Parameters.AddWithValue("@login", login);
+                    cmd.Parameters.AddWithValue("@senha", senha);
+                    cmd.Parameters.AddWithValue("@nome", nome);
+
+                    //Executa o comando SQL para (insert), que realiza significa executar sem consulta
+                    cmd.ExecuteNonQuery();
+
+                    //Limpa os campos
+                    Limpar();
+
+                    MessageBox.Show("Atendente cadastrado com suceso!", "Sucesso!!!", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(ex.Message);
+                }
+                finally
+                {
+                    //Fechando a minha conexão
+                    cn.Close();
+                }
 
             }
         }
