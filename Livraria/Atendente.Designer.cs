@@ -145,9 +145,12 @@
             // 
             this.dgvFucn.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvFucn.Location = new System.Drawing.Point(35, 305);
+            this.dgvFucn.MultiSelect = false;
             this.dgvFucn.Name = "dgvFucn";
+            this.dgvFucn.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgvFucn.Size = new System.Drawing.Size(587, 240);
             this.dgvFucn.TabIndex = 9;
+            this.dgvFucn.MouseDoubleClick += new System.Windows.Forms.MouseEventHandler(this.dgvFucn_MouseDoubleClick);
             // 
             // label6
             // 

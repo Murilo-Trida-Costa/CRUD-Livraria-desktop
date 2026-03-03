@@ -50,6 +50,8 @@ namespace Livraria
             btnAlterar.Enabled = false;
             btnExcluir.Enabled = false;
             btnCancelar.Enabled = false;
+            label2.Visible = false;
+            lbCodigo.Visible = false;
         }
 
         //Método que abilita os campos
@@ -63,6 +65,8 @@ namespace Livraria
             btnCancelar.Enabled = true;
             btnNovo.Enabled = false;
             txtNome.Focus();
+            txtPesquisaFunc.Text = "";
+            dgvFucn.DataSource = null;
         }
 
         private void Limpar()
@@ -206,6 +210,41 @@ namespace Livraria
                 //Caso esteja vazio o txtBox ele irá apagar todos os dados
                 dgvFucn.DataSource = null;
             }
+        }
+
+        //Evento chamado quando se clica dias vezes em um elemento
+        private void dgvFucn_MouseDoubleClick(object sender, MouseEventArgs e)
+        {
+            CarregaCampos();
+        }
+
+        //Método que carrega os campos com as informãções do DGV 
+        private void CarregaCampos()
+        {
+            //Pegando as informações do dgv e atruibuindo os campos
+            //dgvFucn.SelectedRows[número da linha].Cells[número da celula].Value.ToString();
+            lbCodigo.Text = dgvFucn.SelectedRows[0].Cells[0].Value.ToString();
+            txtLogin.Text = dgvFucn.SelectedRows[0].Cells[1].Value.ToString();
+            txtSenha.Text = dgvFucn.SelectedRows[0].Cells[2].Value.ToString();
+            txtNome.Text = dgvFucn.SelectedRows[0].Cells[3].Value.ToString();
+
+            //Chamada da função manipular dados
+            manipularDados();
+        }
+
+        private void manipularDados()
+        {
+            btnAlterar.Enabled = true;
+            btnCancelar.Enabled = true;
+            btnNovo.Enabled = false;
+            btnSalvar.Enabled = false;
+            txtNome.Enabled = true;
+            txtLogin.Enabled = true;
+            txtSenha.Enabled = true;
+            lbCodigo.Visible = true;
+            label2.Visible = true;
+            dgvFucn.DataSource = null;
+            txtPesquisaFunc.Text = "";
         }
     }
 }
