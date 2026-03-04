@@ -63,7 +63,7 @@ namespace Livraria
                     cmd.Parameters.Clear();
 
                     //Inserindo o comando SQL que será executado
-                    cmd.CommandText = "Select * from Atendente where ds_Login = @login and ds_Senha = @senha";
+                    cmd.CommandText = "Select * from Atendente where ds_Login = @login and ds_Senha = @senha and ds_status = 1";
 
                     //Adicioando os parametros ao cmd 
                     cmd.Parameters.AddWithValue("@login", txtLogin.Text);

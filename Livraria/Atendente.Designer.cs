@@ -45,6 +45,9 @@
             this.btnAlterar = new System.Windows.Forms.Button();
             this.btnExcluir = new System.Windows.Forms.Button();
             this.btnCancelar = new System.Windows.Forms.Button();
+            this.label7 = new System.Windows.Forms.Label();
+            this.rdMasc = new System.Windows.Forms.RadioButton();
+            this.rbInativo = new System.Windows.Forms.RadioButton();
             ((System.ComponentModel.ISupportInitialize)(this.dgvFucn)).BeginInit();
             this.SuspendLayout();
             // 
@@ -137,18 +140,18 @@
             this.label5.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label5.Location = new System.Drawing.Point(45, 208);
             this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(74, 25);
+            this.label5.Size = new System.Drawing.Size(80, 25);
             this.label5.TabIndex = 7;
-            this.label5.Text = "Senha";
+            this.label5.Text = "Senha:";
             // 
             // dgvFucn
             // 
             this.dgvFucn.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvFucn.Location = new System.Drawing.Point(35, 305);
+            this.dgvFucn.Location = new System.Drawing.Point(38, 361);
             this.dgvFucn.MultiSelect = false;
             this.dgvFucn.Name = "dgvFucn";
             this.dgvFucn.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvFucn.Size = new System.Drawing.Size(587, 240);
+            this.dgvFucn.Size = new System.Drawing.Size(572, 184);
             this.dgvFucn.TabIndex = 9;
             this.dgvFucn.MouseDoubleClick += new System.Windows.Forms.MouseEventHandler(this.dgvFucn_MouseDoubleClick);
             // 
@@ -156,7 +159,7 @@
             // 
             this.label6.AutoSize = true;
             this.label6.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label6.Location = new System.Drawing.Point(45, 261);
+            this.label6.Location = new System.Drawing.Point(33, 318);
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(226, 25);
             this.label6.TabIndex = 10;
@@ -165,7 +168,7 @@
             // txtPesquisaFunc
             // 
             this.txtPesquisaFunc.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtPesquisaFunc.Location = new System.Drawing.Point(286, 259);
+            this.txtPesquisaFunc.Location = new System.Drawing.Point(274, 316);
             this.txtPesquisaFunc.MaxLength = 20;
             this.txtPesquisaFunc.Name = "txtPesquisaFunc";
             this.txtPesquisaFunc.Size = new System.Drawing.Size(336, 29);
@@ -226,10 +229,47 @@
             this.btnCancelar.UseVisualStyleBackColor = true;
             this.btnCancelar.Click += new System.EventHandler(this.btnCancelar_Click);
             // 
+            // label7
+            // 
+            this.label7.AutoSize = true;
+            this.label7.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label7.Location = new System.Drawing.Point(45, 249);
+            this.label7.Name = "label7";
+            this.label7.Size = new System.Drawing.Size(79, 25);
+            this.label7.TabIndex = 17;
+            this.label7.Text = "Status:";
+            // 
+            // rdMasc
+            // 
+            this.rdMasc.AutoSize = true;
+            this.rdMasc.Checked = true;
+            this.rdMasc.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.rdMasc.Location = new System.Drawing.Point(127, 247);
+            this.rdMasc.Name = "rdMasc";
+            this.rdMasc.Size = new System.Drawing.Size(78, 29);
+            this.rdMasc.TabIndex = 18;
+            this.rdMasc.TabStop = true;
+            this.rdMasc.Text = "Ativo";
+            this.rdMasc.UseVisualStyleBackColor = true;
+            // 
+            // rbInativo
+            // 
+            this.rbInativo.AutoSize = true;
+            this.rbInativo.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.rbInativo.Location = new System.Drawing.Point(211, 249);
+            this.rbInativo.Name = "rbInativo";
+            this.rbInativo.Size = new System.Drawing.Size(93, 29);
+            this.rbInativo.TabIndex = 19;
+            this.rbInativo.Text = "Inativo";
+            this.rbInativo.UseVisualStyleBackColor = true;
+            // 
             // Atendente
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.Controls.Add(this.rbInativo);
+            this.Controls.Add(this.rdMasc);
+            this.Controls.Add(this.label7);
             this.Controls.Add(this.btnCancelar);
             this.Controls.Add(this.btnExcluir);
             this.Controls.Add(this.btnAlterar);
@@ -275,5 +315,8 @@
         private System.Windows.Forms.Button btnAlterar;
         private System.Windows.Forms.Button btnExcluir;
         private System.Windows.Forms.Button btnCancelar;
+        private System.Windows.Forms.Label label7;
+        private System.Windows.Forms.RadioButton rdMasc;
+        private System.Windows.Forms.RadioButton rbInativo;
     }
 }
