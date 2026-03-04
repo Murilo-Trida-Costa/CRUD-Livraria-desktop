@@ -21,5 +21,19 @@ namespace Livraria
         {
 
         }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            Login login = new Login();
+            this.Hide();
+            login.ShowDialog();
+            this.Close();
+        }
+
+        private void Menu_Load(object sender, EventArgs e)
+        {
+            lbUsuarioLogado.Text = Login.usuario;
+
+        }
     }
 }

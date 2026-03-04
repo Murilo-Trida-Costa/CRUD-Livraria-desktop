@@ -30,6 +30,9 @@
         {
             this.pnMenu = new System.Windows.Forms.Panel();
             this.panel1 = new System.Windows.Forms.Panel();
+            this.lbUsuarioLogado = new System.Windows.Forms.Label();
+            this.label2 = new System.Windows.Forms.Label();
+            this.button1 = new System.Windows.Forms.Button();
             this.btnCaixa = new System.Windows.Forms.Button();
             this.btnPedido = new System.Windows.Forms.Button();
             this.btnAutores = new System.Windows.Forms.Button();
@@ -61,6 +64,9 @@
             // panel1
             // 
             this.panel1.BackColor = System.Drawing.SystemColors.Highlight;
+            this.panel1.Controls.Add(this.lbUsuarioLogado);
+            this.panel1.Controls.Add(this.label2);
+            this.panel1.Controls.Add(this.button1);
             this.panel1.Controls.Add(this.btnCaixa);
             this.panel1.Controls.Add(this.btnPedido);
             this.panel1.Controls.Add(this.btnAutores);
@@ -76,6 +82,48 @@
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(220, 556);
             this.panel1.TabIndex = 1;
+            // 
+            // lbUsuarioLogado
+            // 
+            this.lbUsuarioLogado.AutoSize = true;
+            this.lbUsuarioLogado.BackColor = System.Drawing.Color.Transparent;
+            this.lbUsuarioLogado.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbUsuarioLogado.ForeColor = System.Drawing.Color.Yellow;
+            this.lbUsuarioLogado.Location = new System.Drawing.Point(16, 525);
+            this.lbUsuarioLogado.Name = "lbUsuarioLogado";
+            this.lbUsuarioLogado.Size = new System.Drawing.Size(60, 24);
+            this.lbUsuarioLogado.TabIndex = 12;
+            this.lbUsuarioLogado.Text = "label3";
+            // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.BackColor = System.Drawing.Color.Transparent;
+            this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label2.ForeColor = System.Drawing.Color.Yellow;
+            this.label2.Location = new System.Drawing.Point(16, 501);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(148, 24);
+            this.label2.TabIndex = 11;
+            this.label2.Text = "Usuario Logado:\r\n";
+            // 
+            // button1
+            // 
+            this.button1.Dock = System.Windows.Forms.DockStyle.Top;
+            this.button1.FlatAppearance.BorderSize = 0;
+            this.button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.button1.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.button1.ForeColor = System.Drawing.Color.White;
+            this.button1.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.button1.Location = new System.Drawing.Point(0, 460);
+            this.button1.Name = "button1";
+            this.button1.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.button1.Size = new System.Drawing.Size(220, 40);
+            this.button1.TabIndex = 10;
+            this.button1.Text = " Sair";
+            this.button1.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.button1.UseVisualStyleBackColor = true;
+            this.button1.Click += new System.EventHandler(this.button1_Click);
             // 
             // btnCaixa
             // 
@@ -287,8 +335,10 @@
             this.Name = "Menu";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "MTC Livraria - Murilo Trida Costa - 3°DS";
+            this.Load += new System.EventHandler(this.Menu_Load);
             this.pnMenu.ResumeLayout(false);
             this.panel1.ResumeLayout(false);
+            this.panel1.PerformLayout();
             this.pnLogo.ResumeLayout(false);
             this.pnLogo.PerformLayout();
             this.ResumeLayout(false);
@@ -312,5 +362,8 @@
         private System.Windows.Forms.Label label1;
         private Princiapal princiapal1;
         private Atendente atendente1;
+        private System.Windows.Forms.Button button1;
+        private System.Windows.Forms.Label lbUsuarioLogado;
+        private System.Windows.Forms.Label label2;
     }
 }

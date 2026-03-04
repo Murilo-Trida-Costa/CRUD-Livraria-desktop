@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Data;
 using System.Data.SqlClient; //Biblioteca necessária para o uso do SQL | Exclusivo do SQL SERVER
 using System.Windows.Forms;
 
@@ -10,6 +11,9 @@ namespace Livraria
         {
             InitializeComponent();
         }
+        //Váriavel do tipo estatica para armazenar o nome do atendente
+        public static string usuario;
+        public static int CodUsuario;
 
         //Estabelecendo conexão com banco de dados SQL Server
 
@@ -23,7 +27,7 @@ namespace Livraria
         SqlCommand cmd = new SqlCommand();
 
         //Obejeto que irá recever os resultados do select (Sómente o select)
-        SqlDataReader data;
+        //SqlDataReader data;
 
 
         private void btnFechar_Click(object sender, EventArgs e)
@@ -72,12 +76,25 @@ namespace Livraria
                     //Indicando em conexão e bando de dados o comando será executado
                     cmd.Connection = cn;
 
-                    //Executa o comando armazenado no cmd
-                    data = cmd.ExecuteReader();
+                    //Criando objeto data adpter para realizar as consultas
+                    SqlDataAdapter dataAdapter = new SqlDataAdapter(cmd);
+                    
+                    //Craindo objeto data table para armazenar na memórias as tublas do BD
+                    DataTable dataTable = new DataTable();
+
+                    //Preenchendo o data table com as infromações obtidas com data adpter
+                    dataAdapter.Fill(dataTable);
 
                     //Verifica se existe algum registro no banco de dados com os parametros passados
-                    if (data.HasRows)
+                    //Verifica a contagem de linhas 
+                    if (dataTable.Rows.Count > 0)
                     {
+                        //Pegando as dados da tabela salva na memória, na primeria linha no item ds_Login
+                        usuario = dataTable.Rows[0]["ds_Login"].ToString();
+
+                        //Pegando as dados da tabela salva na memória, na primeria linha no item ds_Login
+                        CodUsuario = int.Parse(dataTable.Rows[0]["cd_Atendente"].ToString());
+
                         Menu menu = new Menu(); //Cria uma instancia da classe menu
                         this.Hide(); //Esconde o form de login
                         menu.ShowDialog(); //Faz a tela do menu aparecer
