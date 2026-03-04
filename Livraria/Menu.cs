@@ -16,5 +16,10 @@ namespace Livraria
         {
             InitializeComponent();
         }
+
+        private void atendente1_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }

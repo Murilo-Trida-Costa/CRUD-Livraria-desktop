@@ -114,6 +114,11 @@ namespace Livraria
                 MessageBox.Show("O campo senha deve conter no minimo 8 Caractes", "Atenção", MessageBoxButtons.OK, MessageBoxIcon.Error);
 
             }
+            else if (rbInativo.Checked)
+            {
+                MessageBox.Show("Imposivel cadastal algem com o status inativo", "Erro ao tentar Gravar", MessageBoxButtons.OK, MessageBoxIcon.Error);
+
+            }
             else
             {
                 //Pegando varávies do form
@@ -122,7 +127,7 @@ namespace Livraria
                 string senha = txtSenha.Text;
 
                 //String contendo o comando SQL para inserir os dados
-                string ComandoSQL = "insert into Atendente (ds_Login, ds_Senha, nm_Atendente) values (@login, @senha, @nome)";
+                string ComandoSQL = "insert into Atendente (ds_Login, ds_Senha, nm_Atendente, ds_status) values (@login, @senha, @nome, 1)";
 
                 try
                 {
@@ -263,6 +268,7 @@ namespace Livraria
         {
             btnAlterar.Enabled = true;
             btnCancelar.Enabled = true;
+            btnExcluir.Enabled= true;
             btnNovo.Enabled = false;
             btnSalvar.Enabled = false;
             txtNome.Enabled = true;
@@ -301,6 +307,10 @@ namespace Livraria
                 MessageBox.Show("O campo senha deve conter no minimo 8 Caractes", "Atenção", MessageBoxButtons.OK, MessageBoxIcon.Error);
 
             }
+            else if (rbInativo.Checked)
+            {
+                MessageBox.Show("Para inativar o funcionário é preciso cilicar no botão remover", "Erro na operação", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
             else
             {
                 //Pegando varávies do form
@@ -308,19 +318,10 @@ namespace Livraria
                 string login = txtLogin.Text;
                 string senha = txtSenha.Text;
                 int id = int.Parse(lbCodigo.Text);
-                bool status = true;
-
-                if (rdMasc.Checked)
-                {
-                    status = true;
-                }
-                else
-                {
-                    status = false;
-                }
+              
 
                  //String contendo o comando SQL para inserir os dados
-                 string ComandoSQL = "update Atendente set ds_Login = @login, ds_Senha = @senha, nm_Atendente = @nome, ds_status = @status where cd_Atendente = @id";
+                 string ComandoSQL = "update Atendente set ds_Login = @login, ds_Senha = @senha, nm_Atendente = @nome, ds_status = 1 where cd_Atendente = @id";
 
                 try
                 {
@@ -338,7 +339,6 @@ namespace Livraria
                     cmd.Parameters.AddWithValue("@senha", senha);
                     cmd.Parameters.AddWithValue("@nome", nome);
                     cmd.Parameters.AddWithValue("@id", id);
-                    cmd.Parameters.AddWithValue("@status", status);
 
                     //Executa o comando SQL para (insert), que realiza significa executar sem consulta
                     cmd.ExecuteNonQuery();

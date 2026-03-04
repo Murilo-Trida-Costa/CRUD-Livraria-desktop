@@ -274,6 +274,7 @@
             this.atendente1.Name = "atendente1";
             this.atendente1.Size = new System.Drawing.Size(848, 595);
             this.atendente1.TabIndex = 2;
+            this.atendente1.Load += new System.EventHandler(this.atendente1_Load);
             // 
             // Menu
             // 
