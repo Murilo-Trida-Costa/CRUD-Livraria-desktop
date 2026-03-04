@@ -75,6 +75,9 @@ namespace Livraria
             txtLogin.Clear();
             txtSenha.Clear();
             rdMasc.Checked = true;
+            dgvFucn.DataSource = null;
+            lbCodigo.Visible = false;
+            label2.Visible = false;
         }
 
         private void btnNovo_Click(object sender, EventArgs e)
@@ -305,9 +308,19 @@ namespace Livraria
                 string login = txtLogin.Text;
                 string senha = txtSenha.Text;
                 int id = int.Parse(lbCodigo.Text);
+                bool status = true;
 
-                //String contendo o comando SQL para inserir os dados
-                string ComandoSQL = "update Atendente set ds_Login = @login, ds_Senha = @senha, nm_Atendente = @nome where cd_Atendente = @id";
+                if (rdMasc.Checked)
+                {
+                    status = true;
+                }
+                else
+                {
+                    status = false;
+                }
+
+                 //String contendo o comando SQL para inserir os dados
+                 string ComandoSQL = "update Atendente set ds_Login = @login, ds_Senha = @senha, nm_Atendente = @nome, ds_status = @status where cd_Atendente = @id";
 
                 try
                 {
@@ -325,6 +338,7 @@ namespace Livraria
                     cmd.Parameters.AddWithValue("@senha", senha);
                     cmd.Parameters.AddWithValue("@nome", nome);
                     cmd.Parameters.AddWithValue("@id", id);
+                    cmd.Parameters.AddWithValue("@status", status);
 
                     //Executa o comando SQL para (insert), que realiza significa executar sem consulta
                     cmd.ExecuteNonQuery();
@@ -342,6 +356,91 @@ namespace Livraria
                 {
                     //Fechando a minha conexão
                     cn.Close();
+                }
+            }
+        }
+
+        private void btnExcluir_Click(object sender, EventArgs e)
+        {
+            //Verifica se os campos foram preenchidos
+            if (txtNome.Text == "")
+            {
+                MessageBox.Show("Obrigatorio informar o campo nome", "Atenção", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                txtNome.Focus();
+
+            }
+            else if (txtLogin.Text == "")
+            {
+
+                MessageBox.Show("Obrigatorio informar o campo Login", "Atenção", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                txtLogin.Focus();
+
+            }
+            else if (txtSenha.Text == "")
+            {
+                MessageBox.Show("Obrigatorio informar o campo Senha", "Atenção", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                txtSenha.Focus();
+
+            }
+            else if (txtSenha.TextLength < 8)
+            {
+                MessageBox.Show("O campo senha deve conter no minimo 8 Caractes", "Atenção", MessageBoxButtons.OK, MessageBoxIcon.Error);
+
+            }else if (rdMasc.Checked)
+            {
+                MessageBox.Show("Para remover o resigistro você precisa inativar o funcionario", "Atenção", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            else
+            {
+                //Armazena o resultada da opção digitada pelo usuário na MessageBox
+                DialogResult dialogResult = MessageBox.Show("Você tem certeza que deseja remover esse registro", "Exclução de Registro", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
+                //Verifica o resultado da caixa de dialogo
+                if (dialogResult == DialogResult.OK)
+                {
+                    //Para a execução do código
+                    return;
+                }
+                else
+                {
+                    try
+                    {
+                        //Abrindo coneção com o banco de dados
+                        cn.Open();
+
+                        //String contendo o comando SQL
+                        string comandoSQL = "update Atendente set ds_status = 0 where cd_atendente = @id";
+
+                        //Definicndo o comando sql que será executado
+                        cmd.CommandText = comandoSQL;
+
+                        //Definindo em qual BD o comando vai ser realizado
+                        cmd.Connection = cn;
+
+                        //Limpando os parametros (Das consultas anteriores)
+                        cmd.Parameters.Clear();
+
+                        //Adicionado os parametros
+                        int id = int.Parse(lbCodigo.Text);
+                        cmd.Parameters.AddWithValue("id", id);
+
+                        //Executando o comando SQL
+                        cmd.ExecuteNonQuery();
+
+                        MessageBox.Show("Exclusão foi executada com sucesso!", "Exclusão");
+
+                        //Chamada do método Limpar
+                        Limpar();
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show(ex.Message);
+                    }
+                    finally
+                    {
+                        //Fechando a conexão com o servidor
+                        cn.Close();
+                    }
                 }
             }
         }
