@@ -74,6 +74,7 @@ namespace Livraria
             txtNome.Clear();
             txtLogin.Clear();
             txtSenha.Clear();
+            rdMasc.Checked = true;
         }
 
         private void btnNovo_Click(object sender, EventArgs e)
@@ -169,7 +170,7 @@ namespace Livraria
                     cn.Open();
 
                     //Inserindo o comando SQL de busca (Nesse caso diretamente no CommandText)
-                    cmd.CommandText = "select cd_Atendente as [Código de identifição], ds_Login as [Login], ds_Senha as [Senha], nm_Atendente as [Nome do Adendente] from Atendente where nm_Atendente like @busca";
+                    cmd.CommandText = "select cd_Atendente as [Código de identifição], ds_Login as [Login], ds_Senha as [Senha], nm_Atendente as [Nome do Adendente], ds_status as [Status de Atividade] from Atendente where nm_Atendente like @busca";
 
                     //Carregando o comando no conexão
                     cmd.Connection = cn;
@@ -216,6 +217,16 @@ namespace Livraria
         private void dgvFucn_MouseDoubleClick(object sender, MouseEventArgs e)
         {
             CarregaCampos();
+
+            //
+            if (rdMasc.Checked)
+            {
+                btnExcluir.Enabled = true;
+            }
+            else
+            {
+                btnExcluir.Enabled = false;
+            }
         }
 
         //Método que carrega os campos com as informãções do DGV 
@@ -228,8 +239,21 @@ namespace Livraria
             txtSenha.Text = dgvFucn.SelectedRows[0].Cells[2].Value.ToString();
             txtNome.Text = dgvFucn.SelectedRows[0].Cells[3].Value.ToString();
 
-            //Chamada da função manipular dados
-            manipularDados();
+            //Pegando o valor da primeria linha selecionada e também da quinta coluna
+            bool status = Boolean.Parse(dgvFucn.SelectedRows[0].Cells[4].Value.ToString());
+
+            //Verifica e direcionoa das opções está ativa
+            if (status == true)
+            {
+                rdMasc.Checked = true;
+            }
+            else
+            {
+                rbInativo.Checked = true;
+            }
+
+             //Chamada da função manipular dados
+             manipularDados();
         }
 
         private void manipularDados()
