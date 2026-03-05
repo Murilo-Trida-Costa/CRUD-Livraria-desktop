@@ -44,8 +44,9 @@
             this.btnFuncionario = new System.Windows.Forms.Button();
             this.pnLogo = new System.Windows.Forms.Panel();
             this.label1 = new System.Windows.Forms.Label();
-            this.princiapal1 = new Livraria.Princiapal();
+            this.cliente1 = new Livraria.Cliente();
             this.atendente1 = new Livraria.Atendente();
+            this.princiapal1 = new Livraria.Princiapal();
             this.pnMenu.SuspendLayout();
             this.panel1.SuspendLayout();
             this.pnLogo.SuspendLayout();
@@ -268,6 +269,7 @@
             this.btnCliente.Text = " Cliente";
             this.btnCliente.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
             this.btnCliente.UseVisualStyleBackColor = true;
+            this.btnCliente.Click += new System.EventHandler(this.btnCliente_Click);
             // 
             // btnFuncionario
             // 
@@ -287,6 +289,7 @@
             this.btnFuncionario.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnFuncionario.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
             this.btnFuncionario.UseVisualStyleBackColor = true;
+            this.btnFuncionario.Click += new System.EventHandler(this.btnFuncionario_Click);
             // 
             // pnLogo
             // 
@@ -309,12 +312,12 @@
             this.label1.TabIndex = 0;
             this.label1.Text = "MTCLivraria";
             // 
-            // princiapal1
+            // cliente1
             // 
-            this.princiapal1.Location = new System.Drawing.Point(220, 0);
-            this.princiapal1.Name = "princiapal1";
-            this.princiapal1.Size = new System.Drawing.Size(848, 595);
-            this.princiapal1.TabIndex = 1;
+            this.cliente1.Location = new System.Drawing.Point(220, 0);
+            this.cliente1.Name = "cliente1";
+            this.cliente1.Size = new System.Drawing.Size(848, 595);
+            this.cliente1.TabIndex = 3;
             // 
             // atendente1
             // 
@@ -324,11 +327,19 @@
             this.atendente1.TabIndex = 2;
             this.atendente1.Load += new System.EventHandler(this.atendente1_Load);
             // 
+            // princiapal1
+            // 
+            this.princiapal1.Location = new System.Drawing.Point(220, 0);
+            this.princiapal1.Name = "princiapal1";
+            this.princiapal1.Size = new System.Drawing.Size(848, 595);
+            this.princiapal1.TabIndex = 1;
+            // 
             // Menu
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1052, 556);
+            this.Controls.Add(this.cliente1);
             this.Controls.Add(this.atendente1);
             this.Controls.Add(this.princiapal1);
             this.Controls.Add(this.pnMenu);
@@ -365,5 +376,6 @@
         private System.Windows.Forms.Button button1;
         private System.Windows.Forms.Label lbUsuarioLogado;
         private System.Windows.Forms.Label label2;
+        private Cliente cliente1;
     }
 }

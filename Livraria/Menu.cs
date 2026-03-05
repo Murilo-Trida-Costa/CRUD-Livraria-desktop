@@ -35,5 +35,15 @@ namespace Livraria
             lbUsuarioLogado.Text = Login.usuario;
 
         }
+
+        private void btnFuncionario_Click(object sender, EventArgs e)
+        {
+            atendente1.BringToFront();
+        }
+
+        private void btnCliente_Click(object sender, EventArgs e)
+        {
+            cliente1.BringToFront();
+        }
     }
 }
