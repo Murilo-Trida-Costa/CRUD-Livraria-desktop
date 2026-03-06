@@ -36,7 +36,7 @@
             this.btnNovo = new System.Windows.Forms.Button();
             this.txtPesquisaCliente = new System.Windows.Forms.TextBox();
             this.label6 = new System.Windows.Forms.Label();
-            this.dgvFucn = new System.Windows.Forms.DataGridView();
+            this.dgvCliente = new System.Windows.Forms.DataGridView();
             this.lbCodigo = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.rbInativo = new System.Windows.Forms.RadioButton();
@@ -50,7 +50,7 @@
             this.label8 = new System.Windows.Forms.Label();
             this.txtLogradouro = new System.Windows.Forms.TextBox();
             this.label9 = new System.Windows.Forms.Label();
-            this.label10 = new System.Windows.Forms.Label();
+            this.lableCPF = new System.Windows.Forms.Label();
             this.txtComplemento = new System.Windows.Forms.TextBox();
             this.label11 = new System.Windows.Forms.Label();
             this.txtCidade = new System.Windows.Forms.TextBox();
@@ -66,9 +66,9 @@
             this.txtCEP = new System.Windows.Forms.MaskedTextBox();
             this.cbbPessoa = new System.Windows.Forms.ComboBox();
             this.cbbUF = new System.Windows.Forms.ComboBox();
-            this.maskedTextBox1 = new System.Windows.Forms.MaskedTextBox();
-            this.label16 = new System.Windows.Forms.Label();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvFucn)).BeginInit();
+            this.txtCNPJ = new System.Windows.Forms.MaskedTextBox();
+            this.labelCNPJ = new System.Windows.Forms.Label();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvCliente)).BeginInit();
             this.SuspendLayout();
             // 
             // label1
@@ -91,6 +91,7 @@
             this.btnCancelar.TabIndex = 21;
             this.btnCancelar.Text = "Cancelar";
             this.btnCancelar.UseVisualStyleBackColor = true;
+            this.btnCancelar.Click += new System.EventHandler(this.btnCancelar_Click);
             // 
             // btnExcluir
             // 
@@ -131,6 +132,7 @@
             this.btnNovo.TabIndex = 17;
             this.btnNovo.Text = "Novo";
             this.btnNovo.UseVisualStyleBackColor = true;
+            this.btnNovo.Click += new System.EventHandler(this.btnNovo_Click);
             // 
             // txtPesquisaCliente
             // 
@@ -151,15 +153,15 @@
             this.label6.TabIndex = 23;
             this.label6.Text = "Pesquisa Cliente:";
             // 
-            // dgvFucn
+            // dgvCliente
             // 
-            this.dgvFucn.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvFucn.Location = new System.Drawing.Point(45, 448);
-            this.dgvFucn.MultiSelect = false;
-            this.dgvFucn.Name = "dgvFucn";
-            this.dgvFucn.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvFucn.Size = new System.Drawing.Size(572, 99);
-            this.dgvFucn.TabIndex = 22;
+            this.dgvCliente.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvCliente.Location = new System.Drawing.Point(45, 448);
+            this.dgvCliente.MultiSelect = false;
+            this.dgvCliente.Name = "dgvCliente";
+            this.dgvCliente.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dgvCliente.Size = new System.Drawing.Size(572, 99);
+            this.dgvCliente.TabIndex = 22;
             // 
             // lbCodigo
             // 
@@ -296,15 +298,15 @@
             this.label9.TabIndex = 38;
             this.label9.Text = "Logradouro:";
             // 
-            // label10
+            // lableCPF
             // 
-            this.label10.AutoSize = true;
-            this.label10.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label10.Location = new System.Drawing.Point(383, 211);
-            this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(60, 25);
-            this.label10.TabIndex = 40;
-            this.label10.Text = "CPF:";
+            this.lableCPF.AutoSize = true;
+            this.lableCPF.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lableCPF.Location = new System.Drawing.Point(383, 211);
+            this.lableCPF.Name = "lableCPF";
+            this.lableCPF.Size = new System.Drawing.Size(60, 25);
+            this.lableCPF.TabIndex = 40;
+            this.lableCPF.Text = "CPF:";
             // 
             // txtComplemento
             // 
@@ -443,6 +445,7 @@
             this.cbbPessoa.Name = "cbbPessoa";
             this.cbbPessoa.Size = new System.Drawing.Size(204, 32);
             this.cbbPessoa.TabIndex = 57;
+            this.cbbPessoa.SelectedIndexChanged += new System.EventHandler(this.cbbPessoa_SelectedIndexChanged);
             // 
             // cbbUF
             // 
@@ -461,32 +464,34 @@
             this.cbbUF.Size = new System.Drawing.Size(255, 32);
             this.cbbUF.TabIndex = 58;
             // 
-            // maskedTextBox1
+            // txtCNPJ
             // 
-            this.maskedTextBox1.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.maskedTextBox1.Location = new System.Drawing.Point(410, 457);
-            this.maskedTextBox1.Mask = "00.000.000/0000-00";
-            this.maskedTextBox1.Name = "maskedTextBox1";
-            this.maskedTextBox1.Size = new System.Drawing.Size(207, 29);
-            this.maskedTextBox1.TabIndex = 60;
-            this.maskedTextBox1.TextMaskFormat = System.Windows.Forms.MaskFormat.ExcludePromptAndLiterals;
+            this.txtCNPJ.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtCNPJ.Location = new System.Drawing.Point(449, 211);
+            this.txtCNPJ.Mask = "00.000.000/0000-00";
+            this.txtCNPJ.Name = "txtCNPJ";
+            this.txtCNPJ.Size = new System.Drawing.Size(183, 29);
+            this.txtCNPJ.TabIndex = 60;
+            this.txtCNPJ.TextMaskFormat = System.Windows.Forms.MaskFormat.ExcludePromptAndLiterals;
+            this.txtCNPJ.Visible = false;
             // 
-            // label16
+            // labelCNPJ
             // 
-            this.label16.AutoSize = true;
-            this.label16.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label16.Location = new System.Drawing.Point(332, 461);
-            this.label16.Name = "label16";
-            this.label16.Size = new System.Drawing.Size(73, 25);
-            this.label16.TabIndex = 59;
-            this.label16.Text = "CNPJ:";
+            this.labelCNPJ.AutoSize = true;
+            this.labelCNPJ.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.labelCNPJ.Location = new System.Drawing.Point(383, 211);
+            this.labelCNPJ.Name = "labelCNPJ";
+            this.labelCNPJ.Size = new System.Drawing.Size(73, 25);
+            this.labelCNPJ.TabIndex = 59;
+            this.labelCNPJ.Text = "CNPJ:";
+            this.labelCNPJ.Visible = false;
             // 
             // Cliente
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.Controls.Add(this.maskedTextBox1);
-            this.Controls.Add(this.label16);
+            this.Controls.Add(this.txtCNPJ);
+            this.Controls.Add(this.labelCNPJ);
             this.Controls.Add(this.cbbUF);
             this.Controls.Add(this.cbbPessoa);
             this.Controls.Add(this.txtCEP);
@@ -502,7 +507,7 @@
             this.Controls.Add(this.label12);
             this.Controls.Add(this.txtComplemento);
             this.Controls.Add(this.label11);
-            this.Controls.Add(this.label10);
+            this.Controls.Add(this.lableCPF);
             this.Controls.Add(this.txtLogradouro);
             this.Controls.Add(this.label9);
             this.Controls.Add(this.label8);
@@ -518,7 +523,7 @@
             this.Controls.Add(this.label2);
             this.Controls.Add(this.txtPesquisaCliente);
             this.Controls.Add(this.label6);
-            this.Controls.Add(this.dgvFucn);
+            this.Controls.Add(this.dgvCliente);
             this.Controls.Add(this.btnCancelar);
             this.Controls.Add(this.btnExcluir);
             this.Controls.Add(this.btnAlterar);
@@ -527,7 +532,8 @@
             this.Controls.Add(this.label1);
             this.Name = "Cliente";
             this.Size = new System.Drawing.Size(848, 595);
-            ((System.ComponentModel.ISupportInitialize)(this.dgvFucn)).EndInit();
+            this.Load += new System.EventHandler(this.Cliente_Load);
+            ((System.ComponentModel.ISupportInitialize)(this.dgvCliente)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -543,7 +549,7 @@
         private System.Windows.Forms.Button btnNovo;
         private System.Windows.Forms.TextBox txtPesquisaCliente;
         private System.Windows.Forms.Label label6;
-        private System.Windows.Forms.DataGridView dgvFucn;
+        private System.Windows.Forms.DataGridView dgvCliente;
         private System.Windows.Forms.Label lbCodigo;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.RadioButton rbInativo;
@@ -557,7 +563,7 @@
         private System.Windows.Forms.Label label8;
         private System.Windows.Forms.TextBox txtLogradouro;
         private System.Windows.Forms.Label label9;
-        private System.Windows.Forms.Label label10;
+        private System.Windows.Forms.Label lableCPF;
         private System.Windows.Forms.TextBox txtComplemento;
         private System.Windows.Forms.Label label11;
         private System.Windows.Forms.TextBox txtCidade;
@@ -573,7 +579,7 @@
         private System.Windows.Forms.MaskedTextBox txtCEP;
         private System.Windows.Forms.ComboBox cbbPessoa;
         private System.Windows.Forms.ComboBox cbbUF;
-        private System.Windows.Forms.MaskedTextBox maskedTextBox1;
-        private System.Windows.Forms.Label label16;
+        private System.Windows.Forms.MaskedTextBox txtCNPJ;
+        private System.Windows.Forms.Label labelCNPJ;
     }
 }
