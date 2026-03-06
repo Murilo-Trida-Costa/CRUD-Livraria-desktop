@@ -2,16 +2,28 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Data.SqlClient; //Biblioteca necessaria para realizar consultas SQL
 
 namespace Livraria
 {
     public partial class Cliente : UserControl
     {
+        //Estabelecendo conexão com banco de dados SQL Server
+
+        //String que contem o caminho do servidor
+        private static string caminhoDoServidor = @"Data Source = MURILOT; integrated security = SSPI; initial Catalog = BD_LIVRARIA";
+
+        //Criando um objeto que realiza a conexão com BD
+        SqlConnection cn = new SqlConnection(caminhoDoServidor);
+
+        //objeto que permite colocar comando SQL de CRUD(slect, insert, update, delete)
+        SqlCommand cmd = new SqlCommand(); //Pode ser declarado aqui ou mais abaixo
         public Cliente()
         {
             InitializeComponent();
@@ -84,6 +96,7 @@ namespace Livraria
             txtCidade.Clear();
             txtCPF.Clear();
             txtCEP.Clear();
+            txtCNPJ.Clear();
             cbbUF.SelectedIndex = -1;
             cbbPessoa.SelectedIndex = -1;
             txtPesquisaCliente.Text = "";
@@ -204,7 +217,111 @@ namespace Livraria
             }
             else
             {
+                try
+                {
+                    //Pegando os valores do form
+                    string nome = txtNome.Text;
+                    string email = txtEmail.Text;
+                    string CPF = "";
+                    string CNPJ = "";
+                    string logradouro = txtLogradouro.Text;
+                    string complemento = txtComplemento.Text;
+                    string numero = txtNumero.Text;
+                    string bairro = txtBairo.Text;
+                    string cidade = txtCidade.Text;
+                    string CEP = txtCEP.Text;
+                    string UF = cbbUF.Text;
+                    string telefone = txtTefone.Text;
+                    string pessoa = "";
 
+                    //Vericando qual das das pessas foram clicadas
+                    if (cbbPessoa.SelectedIndex == 0)
+                    {
+                        pessoa = "F";
+                        CPF = txtCPF.Text;
+                        CNPJ = "";
+                    }
+                    else
+                    {
+                        pessoa = "J";
+                        CPF = "";
+                        CNPJ = txtCNPJ.Text;
+                    }
+
+                    //String amarzenando o string de consulta
+                    string insertSQL = "insert into Cliente (nm_cliente, ds_Email, no_CPF, no_CNPJ, nm_Logradouro, no_Logradouro, ds_Complemento, nm_Bairo, nm_Cidade, sg_UF, no_CEP, ds_status, ds_pessoa) " +
+                        "values (@nome, @email, @cpf, @cnpj, @logradouro, @numero, @complemento, @bairro, @Cidade, @uf, @cep, 1, @pessoa)" +
+                        "SELECT SCOPE_IDENTITY()"; //Comando SQL que reronar qual foi o PK do item cada 
+
+                    //Abrindo a coneção
+                    cn.Open();
+
+                    //Adicionando o local da conexão para a consulta
+                    cmd.Connection = cn;
+
+                    //Adicionando o comando SQL
+                    cmd.CommandText = insertSQL;
+
+                    //Limpando os parametros do cmd
+                    cmd.Parameters.Clear();
+
+                    //Inserindo os parametros
+                    cmd.Parameters.AddWithValue("@nome", nome);
+                    cmd.Parameters.AddWithValue("@email", email);
+                    cmd.Parameters.AddWithValue("@cpf", CPF);
+                    cmd.Parameters.AddWithValue("@cnpj", CNPJ);
+                    cmd.Parameters.AddWithValue("@logradouro", logradouro);
+                    cmd.Parameters.AddWithValue("@numero", numero);
+                    cmd.Parameters.AddWithValue("@complemento", complemento);
+                    cmd.Parameters.AddWithValue("@bairro", bairro);
+                    cmd.Parameters.AddWithValue("@Cidade", cidade);
+                    cmd.Parameters.AddWithValue("@uf", UF);
+                    cmd.Parameters.AddWithValue("@cep", CEP);
+                    cmd.Parameters.AddWithValue("@pessoa", pessoa);
+
+                    ////Executando o comando | e várivel que armazena o novo telefone
+                    int cb = Convert.ToInt32(cmd.ExecuteScalar());
+
+                    //Obtem o PK do cliente | @cb se torna um parametro com o valor
+                    //cmd.Parameters.AddWithValue("@cb", 0).Direction = ParameterDirection.Output;
+
+                    //Executando o comando
+                    //cmd.ExecuteNonQuery();
+
+
+                    //INSERT NA TABELA TELEFONE
+
+                    //Variavel que contem o outro insert
+                    string inserTelefoneSQL = "insert into Telefone(no_Telefone, cd_Cliente) values (@telefone, @PKcliente)";
+
+                    //Adicionando o local da conexão para a consulta
+                    cmd.Connection = cn;
+
+                    //Adicionando o comando SQL
+                    cmd.CommandText = inserTelefoneSQL;
+
+                    //Limpando os parametros do cmd
+                    cmd.Parameters.Clear();
+
+                    //Inserindo os parametros
+                    cmd.Parameters.AddWithValue("@PKcliente", cb);
+                    cmd.Parameters.AddWithValue("@telefone", telefone);
+
+                    //Executando o comando
+                    cmd.ExecuteNonQuery();
+
+                    MessageBox.Show("OS dados do cliente foram inseridos com sucesso", "Inserção de dados");
+                    Limpar();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(ex.ToString());
+                }
+                finally
+                {
+                    cn.Close();
+                }
+                
             }
         }
     }
