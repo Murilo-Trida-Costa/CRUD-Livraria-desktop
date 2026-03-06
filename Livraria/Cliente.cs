@@ -166,25 +166,45 @@ namespace Livraria
             {
                 MessageBox.Show("Obrigatorio informar o tipo de pessoa", "Atenção", MessageBoxButtons.OK, MessageBoxIcon.Question);
             }
-            else if (cbbPessoa.SelectedIndex == 0)
+            else if (cbbPessoa.SelectedIndex == 0 && txtCPF.Text.Length < 11)
             {
-                txtCNPJ.Text = "";
-                string cnpj = txtCNPJ.Text;
-
-                if (txtCPF.Text.Length < 11)
-                {
-                    MessageBox.Show("Obrigatorio informar um CPF valido", "Atenção", MessageBoxButtons.OK, MessageBoxIcon.Question);
-                }
+                MessageBox.Show("Obrigatorio informar um CPF valido", "Atenção", MessageBoxButtons.OK, MessageBoxIcon.Question);
             }
-            else if (cbbPessoa.SelectedIndex == 1)
+            else if (cbbPessoa.SelectedIndex == 1 && txtCNPJ.Text.Length < 14)
             {
-                txtCPF.Text = "";
-                string cpf = txtCNPJ.Text;
+                MessageBox.Show("Obrigatorio informar um CNPJ valido", "Atenção", MessageBoxButtons.OK, MessageBoxIcon.Question);
+            }
+            else if (txtLogradouro.Text == "")
+            {
+                MessageBox.Show("Obrigatorio preenchar o campo Logradouro", "Atenção", MessageBoxButtons.OK, MessageBoxIcon.Question);
+            }
+            else if (txtNumero.Text == "")
+            {
+                MessageBox.Show("Obrigatorio preenchar o campo Número", "Atenção", MessageBoxButtons.OK, MessageBoxIcon.Question);
+            }
+            else if (txtBairo.Text == "")
+            {
+                MessageBox.Show("Obrigatorio preenchar o campo Bairro", "Atenção", MessageBoxButtons.OK, MessageBoxIcon.Question);
+            }
+            else if (txtCidade.Text == "")
+            {
+                MessageBox.Show("Obrigatorio preenchar o campo Cidade", "Atenção", MessageBoxButtons.OK, MessageBoxIcon.Question);
+            }
+            else if (txtCEP.Text == "")
+            {
+                MessageBox.Show("Obrigatorio preenchar o campo CEP", "Atenção", MessageBoxButtons.OK, MessageBoxIcon.Question);
+            }
+            else if (txtCEP.Text.Length < 8)
+            {
+                MessageBox.Show("Obrigatorio preenchar o campo CEP", "Atenção", MessageBoxButtons.OK, MessageBoxIcon.Question);
+            }
+            else if (cbbUF.SelectedIndex == -1)
+            {
+                MessageBox.Show("Obrigatorio infromar o estado", "Atenção", MessageBoxButtons.OK, MessageBoxIcon.Question);
+            }
+            else
+            {
 
-                if (txtCNPJ.Text.Length < 14)
-                {
-                    MessageBox.Show("Obrigatorio informar um CNPJ valido", "Atenção", MessageBoxButtons.OK, MessageBoxIcon.Question);
-                }
             }
         }
     }
