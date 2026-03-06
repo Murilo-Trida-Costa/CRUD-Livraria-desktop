@@ -136,5 +136,56 @@ namespace Livraria
             //Chamada da fumção que desabilita os campos
             desabilitaCampos();
         }
+
+        private void btnSalvar_Click(object sender, EventArgs e)
+        {
+            //Validações do cliente
+            if (rbInativo.Checked)
+            {
+                MessageBox.Show("Para inserir um cliente você precisa marcar o botão ativo", "Atenção", MessageBoxButtons.OK, MessageBoxIcon.Question);
+
+                //Deixa o cliente selecionado
+                rbAtivo.Checked = true;
+            }else if (txtNome.Text == "")
+            {
+                MessageBox.Show("Obrigatorio preenchar o campo nome", "Atenção", MessageBoxButtons.OK, MessageBoxIcon.Question);
+            }
+            else if (txtEmail.Text == "")
+            {
+                MessageBox.Show("Obrigatorio preenchar o campo E-mail", "Atenção", MessageBoxButtons.OK, MessageBoxIcon.Question);
+            }
+            else if (txtTefone.Text == "")
+            {
+                MessageBox.Show("Obrigatorio preenchar o campo Telefone", "Atenção", MessageBoxButtons.OK, MessageBoxIcon.Question);
+            }
+            else if (txtTefone.Text.Length < 11)
+            {
+                MessageBox.Show("Obrigatorio informar um telefone valido", "Atenção", MessageBoxButtons.OK, MessageBoxIcon.Question);
+            }
+            else if (cbbPessoa.SelectedIndex == -1)
+            {
+                MessageBox.Show("Obrigatorio informar o tipo de pessoa", "Atenção", MessageBoxButtons.OK, MessageBoxIcon.Question);
+            }
+            else if (cbbPessoa.SelectedIndex == 0)
+            {
+                txtCNPJ.Text = "";
+                string cnpj = txtCNPJ.Text;
+
+                if (txtCPF.Text.Length < 11)
+                {
+                    MessageBox.Show("Obrigatorio informar um CPF valido", "Atenção", MessageBoxButtons.OK, MessageBoxIcon.Question);
+                }
+            }
+            else if (cbbPessoa.SelectedIndex == 1)
+            {
+                txtCPF.Text = "";
+                string cpf = txtCNPJ.Text;
+
+                if (txtCNPJ.Text.Length < 14)
+                {
+                    MessageBox.Show("Obrigatorio informar um CNPJ valido", "Atenção", MessageBoxButtons.OK, MessageBoxIcon.Question);
+                }
+            }
+        }
     }
 }
