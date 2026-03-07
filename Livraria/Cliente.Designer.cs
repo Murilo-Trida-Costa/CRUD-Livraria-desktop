@@ -143,6 +143,7 @@
             this.txtPesquisaCliente.Name = "txtPesquisaCliente";
             this.txtPesquisaCliente.Size = new System.Drawing.Size(391, 29);
             this.txtPesquisaCliente.TabIndex = 24;
+            this.txtPesquisaCliente.TextChanged += new System.EventHandler(this.txtPesquisaCliente_TextChanged);
             // 
             // label6
             // 

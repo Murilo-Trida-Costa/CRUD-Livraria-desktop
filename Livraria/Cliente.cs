@@ -324,5 +324,56 @@ namespace Livraria
                 
             }
         }
+
+        private void txtPesquisaCliente_TextChanged(object sender, EventArgs e)
+        {
+            //
+            if(txtPesquisaCliente.Text != "")
+            {
+                try
+                {
+                    //Abrindo a coneção
+                    cn.Open();
+
+                    //Adicionando o local da conexão para a consulta
+                    cmd.Connection = cn;
+
+                    //String contendo a View
+                    string view = "select * from ConsultaCliente where Nome like @cliente";
+
+                    //Adicionando o comando SQL
+                    cmd.CommandText = view;
+
+                    //Limpando os parametros do cmd
+                    cmd.Parameters.Clear();
+
+                    //Inserindo os parametros
+                    cmd.Parameters.AddWithValue("@cliente", "%" + txtPesquisaCliente.Text + "%");
+
+                    //Recebe os dados de uma tabela após a execução de um select
+                    SqlDataAdapter dataAdapter = new SqlDataAdapter();
+
+                    //Representa uma ou mais tabelas de dados, as quais permacem alocadas na memória
+                    DataTable datatable = new DataTable();
+
+                    //Recebendo os dados da instrução select
+                    dataAdapter.SelectCommand = cmd;
+
+                    //Preenchendo o datatable com as informações obtidas no dataAdpter
+                    dataAdapter.Fill(datatable);
+
+                    //Daregando o dgv com o datatable
+                    dgvCliente.DataSource = datatable;
+                }
+                catch(Exception ex)
+                {
+                    MessageBox.Show(ex.ToString());
+                }
+                finally
+                {
+                    cn.Close();
+                }
+            }
+        }
     }
 }
