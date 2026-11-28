@@ -45,5 +45,10 @@ namespace Livraria
         {
             cliente1.BringToFront();
         }
+
+        private void cliente1_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }

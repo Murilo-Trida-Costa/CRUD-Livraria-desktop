@@ -318,6 +318,7 @@
             this.cliente1.Name = "cliente1";
             this.cliente1.Size = new System.Drawing.Size(848, 595);
             this.cliente1.TabIndex = 3;
+            this.cliente1.Load += new System.EventHandler(this.cliente1_Load);
             // 
             // atendente1
             // 
