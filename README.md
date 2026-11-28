@@ -32,4 +32,4 @@ IDE: Visual Studio
 
 Desenvolvido por Murilo Trida Costa
 
-GitHub: @seu-usuario
+GitHub: Murilo-Trida-Costa
